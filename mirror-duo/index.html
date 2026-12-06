@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Duo: a mirror puzzle in space — Levelwise Games</title>
+<meta name="description" content="Control two astronauts with one swipe. Nova walks the way you swipe, Avon walks the mirrored way. 270 handmade puzzles across nine worlds of a space station.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mirror Duo — Levelwise Games">
+<meta property="og:description" content="Control two astronauts with one swipe. 270 handmade mirror puzzles across nine worlds of a space station.">
+<meta property="og:image" content="https://levelwisegames.github.io/mirror-duo/img/share.jpg">
+<meta property="og:url" content="https://levelwisegames.github.io/mirror-duo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{--bg:#0d1026;--bg2:#181c3e;--panel:#1d2250;--line:rgba(160,180,255,.16);--text:#eef1ff;--muted:#a9b0d6;--orange:#ff9240;--orange2:#f07428;--cyan:#78e8f0;--gold:#d6a862}
+body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden;
+ background:
+  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 72% 9%,#fff9 50%,transparent 51%),
+  radial-gradient(1px 1px at 40% 42%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 55%,#fff8 50%,transparent 51%),
+  radial-gradient(1px 1px at 22% 76%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 60% 88%,#fff7 50%,transparent 51%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 60%);
+ background-color:var(--bg);background-attachment:fixed}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;color:var(--muted)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav a.small{font-size:14px;color:var(--muted)}
+
+/* hero */
+.hero{display:grid;gap:32px;padding:16px 0 40px;align-items:center}
+@media (min-width:900px){.hero{grid-template-columns:1.1fr .9fr;gap:56px;padding:40px 0 72px}}
+.hero h1{font-size:clamp(52px,11vw,92px);letter-spacing:-.01em}
+.hero .sub{font-family:"Baloo 2",system-ui,sans-serif;font-weight:600;font-size:clamp(22px,4vw,30px);color:var(--orange);margin:4px 0 0}
+.hero .tag{font-size:18px;color:var(--muted);margin:18px 0 26px;max-width:520px}
+.crew{display:flex;gap:14px;margin:0 0 22px}
+.crew img{width:84px;height:84px}
+.free{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+/* phone frames */
+.phone{margin:0;border-radius:28px;padding:7px;background:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 0 44px rgba(110,200,230,.28),0 24px 50px rgba(0,0,0,.45)}
+.phone img{border-radius:22px;width:100%;aspect-ratio:9/16;object-fit:cover}
+.hero .phone{max-width:330px;margin:0 auto}
+@media (min-width:900px){.hero .phone{transform:rotate(2deg)}}
+
+/* store buttons */
+.stores{display:flex;flex-direction:column;gap:12px;width:100%}
+@media (min-width:640px){.stores{flex-direction:row;flex-wrap:wrap}}
+.store{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;text-decoration:none;min-height:60px}
+.store svg{width:26px;height:26px;flex:none}
+.store>span{display:flex;flex-direction:column;line-height:1.15;font-weight:700;font-size:18px;text-align:left}
+.store small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.store-soon{cursor:default;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);background:rgba(255,255,255,.03)}
+.store-play.live{background:linear-gradient(180deg,var(--orange),var(--orange2));color:#fff;box-shadow:0 4px 0 #b8541a,0 10px 22px rgba(240,116,40,.3)}
+
+/* sections */
+section{padding:56px 0 0}
+section h2{font-size:clamp(32px,6vw,46px)}
+section h2 em{font-style:normal;color:var(--orange)}
+.lead{color:var(--muted);margin:6px 0 26px;max-width:640px;font-size:17px}
+.shots{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:600px){.shots{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.shots{grid-template-columns:repeat(4,1fr)}}
+.shot h3{font-size:22px;margin:16px 0 2px}
+.shot p{margin:0;color:var(--muted);font-size:15px}
+.shot{text-align:center}
+.shot .phone{max-width:300px;margin:0 auto}
+
+/* mirror explainer */
+.mirror{display:grid;gap:14px;margin:0 0 30px}
+@media (min-width:760px){.mirror{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px}
+.step b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin:0 0 10px}
+.step h3{font-size:21px;margin:0 0 4px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step .nova{color:var(--orange);font-weight:700}
+.step .avon{color:var(--cyan);font-weight:700}
+
+/* station band */
+.band{margin:64px 0 0;padding:52px 0 60px;background:linear-gradient(180deg,rgba(29,34,80,.85),rgba(16,19,46,.85));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.station{display:grid;gap:28px;align-items:center}
+@media (min-width:860px){.station{grid-template-columns:1fr 1fr 1fr;gap:36px}}
+.station .phone{max-width:300px;margin:0 auto}
+.station ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.station li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.station li::before{content:"★";color:var(--gold);flex:none}
+
+/* facts + cta */
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:44px 0 0;padding:0;list-style:none;justify-content:center}
+.facts li{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px;font-size:14px}
+.cta2{text-align:center;padding:52px 16px 8px}
+.cta2 h2{font-size:clamp(28px,5vw,40px);margin:0 0 18px}
+.cta2 .stores{max-width:360px;margin:0 auto}
+@media (min-width:640px){.cta2 .stores{max-width:none;justify-content:center}}
+.foot{padding:28px 0 36px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px}
+.foot-in{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;font-size:14px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+.foot nav a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:720px){.foot-in{flex-direction:row;justify-content:space-between}}
+.foot-brand{font-weight:700;color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a class="brand" href="../"><img src="../img/icon-192.png" alt="">Levelwise Games</a><a class="small" href="mailto:levelwisegames@gmail.com">Contact</a></nav>
+
+  <header class="hero">
+    <div>
+      <div class="crew"><img src="img/nova.png" alt="Nova" width="84" height="84"><img src="img/avon.png" alt="Avon" width="84" height="84"></div>
+      <h1>Mirror Duo</h1>
+      <p class="sub">Control both twins at once</p>
+      <p class="tag">A calm, clever puzzle game about two astronauts who share every move. One swipe moves them both, but never quite the same way. 270 handmade puzzles across nine worlds of a space station.</p>
+      <div class="stores">
+        <span class="store store-play store-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l10-10.2L3.6 1.8zm11.4 8.8 2.9-2.9L5.4.6c-.4-.2-.8-.3-1.1-.2L15 10.6zm0 2.8L4.3 23.6c.3.1.7 0 1.1-.2l12.5-7.1-2.9-2.9zm6.4-3.1-2.4-1.4-3.2 3.1 3.2 3.1 2.4-1.4c1-.6 1-2.8 0-3.4z"/></svg><span><small>Coming soon to</small>Google Play</span></span>
+        <span class="store store-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+      </div>
+      <p class="free">Free to play · No timers, no lives</p>
+    </div>
+    <figure class="phone"><img src="img/hero.jpg" alt="Mirror Duo gameplay: two astronauts on mirrored decks with a glowing barrier between them" width="540" height="960"></figure>
+  </header>
+
+  <section id="how">
+    <h2>One swipe, <em>two</em> astronauts</h2>
+    <p class="lead">Nova and Avon stand on either side of a glowing mirror. Every swipe moves them both.</p>
+    <div class="mirror">
+      <div class="step"><b>1</b><h3>Swipe</h3><p><span class="nova">Nova</span> takes a step the way you swipe.</p></div>
+      <div class="step"><b>2</b><h3>The mirror</h3><p><span class="avon">Avon</span> steps the mirrored way: when Nova goes up, Avon comes down.</p></div>
+      <div class="step"><b>3</b><h3>Land together</h3><p>Get both twins onto their landing pads at the same time to clear the level.</p></div>
+    </div>
+    <div class="shots">
+      <div class="shot"><figure class="phone"><img src="img/learn.jpg" alt="The first level, with a guide hand and a tip from Nova" loading="lazy" width="540" height="960"></figure><h3>Learn as you play</h3><p>A gentle start, one idea at a time.</p></div>
+      <div class="shot"><figure class="phone"><img src="img/walls.jpg" alt="A level where walls hold one twin while the other moves" loading="lazy" width="540" height="960"></figure><h3>Think before you swipe</h3><p>A wall stops one twin while the other keeps going.</p></div>
+      <div class="shot"><figure class="phone"><img src="img/hint.jpg" alt="A hint: a glove shows the next swipe" loading="lazy" width="540" height="960"></figure><h3>Stuck? Get a hint</h3><p>A glove shows the next move of the best solution.</p></div>
+      <div class="shot"><figure class="phone"><img src="img/perfect.jpg" alt="The Perfect! card with three stars" loading="lazy" width="540" height="960"></figure><h3>Find the shortest way</h3><p>Every level has a perfect solution. Find it for three stars.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="band" id="station"><div class="wrap">
+  <h2>Explore the <em>station</em></h2>
+  <p class="lead">Nine worlds, thirty puzzles in each. Every world adds its own twist, and you'll find out what it is when the door opens.</p>
+  <div class="station">
+    <figure class="phone"><img src="img/station.jpg" alt="The station map, with later worlds behind locked doors" loading="lazy" width="540" height="960"></figure>
+    <figure class="phone"><img src="img/levels.jpg" alt="Level select for the first world" loading="lazy" width="540" height="960"></figure>
+    <ul>
+      <li>270 handmade levels, each checked by a solver</li>
+      <li>Earn stars to open the next world</li>
+      <li>Undo and restart any time</li>
+      <li>A steady climb in difficulty, with easier breathers along the way</li>
+      <li>A one-time purchase removes the ads</li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <ul class="facts"><li>270 levels</li><li>9 worlds</li><li>No timers, no lives</li><li>Hints when you're stuck</li><li>3 stars for the shortest way</li></ul>
+</div>
+
+<section class="cta2"><h2>Ready for launch?</h2><div class="stores">
+  <span class="store store-play store-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l10-10.2L3.6 1.8zm11.4 8.8 2.9-2.9L5.4.6c-.4-.2-.8-.3-1.1-.2L15 10.6zm0 2.8L4.3 23.6c.3.1.7 0 1.1-.2l12.5-7.1-2.9-2.9zm6.4-3.1-2.4-1.4-3.2 3.1 3.2 3.1 2.4-1.4c1-.6 1-2.8 0-3.4z"/></svg><span><small>Coming soon to</small>Google Play</span></span>
+  <span class="store store-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+</div></section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span class="foot-brand">Mirror Duo · Levelwise Games</span>
+    <nav><a href="privacy.html">Privacy policy</a><a href="../">More games</a><a href="mailto:levelwisegames@gmail.com">levelwisegames@gmail.com</a></nav>
+  </div>
+</footer>
+</body></html>
