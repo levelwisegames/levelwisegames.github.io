@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Equilibria: Balance Puzzle — Levelwise Games</title>
-<meta name="description" content="A calm logic puzzle about weights and scales. 264 handcrafted levels, six mechanic packs and a new puzzle every day. Free on Google Play and AppGallery.">
+<meta name="description" content="A calm logic puzzle about weights and scales. 264 handcrafted levels, six mechanic packs and a new puzzle every day. Free on the App Store, Google Play and AppGallery.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Equilibria: Balance Puzzle — Levelwise Games">
-<meta property="og:description" content="A calm logic puzzle about weights and scales. 264 handcrafted levels, six mechanic packs and a new puzzle every day. Free on Google Play and AppGallery.">
+<meta property="og:description" content="A calm logic puzzle about weights and scales. 264 handcrafted levels, six mechanic packs and a new puzzle every day. Free on the App Store, Google Play and AppGallery.">
 <meta property="og:image" content="https://levelwisegames.github.io/equilibria/img/share.jpg">
 <meta property="og:url" content="https://levelwisegames.github.io/equilibria/">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,19 +24,19 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 
-/* store buttons (unchanged) */
+/* store buttons */
 .stores{display:flex;flex-direction:column;gap:12px;width:100%}
 .store{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;text-decoration:none;min-height:60px;transition:transform .12s ease,box-shadow .12s ease,background .12s}
 .store svg{width:26px;height:26px;flex:none}
 .store>span{display:flex;flex-direction:column;line-height:1.15;font-weight:700;font-size:18px;text-align:left}
 .store small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .store:active{transform:translateY(2px)}
-.store-ios{cursor:default}
-.is-huawei .store-ag{order:-1}
+/* first button: App Store by default, Google Play on Android, AppGallery on Huawei */
+.is-android .store-play{order:-1}
+.is-huawei .store-ag{order:-2}
 @media (min-width:640px){.stores{flex-direction:row;flex-wrap:wrap}.store{flex:0 0 auto}}
-.store-play{background:var(--wood2);color:var(--cream);box-shadow:0 4px 0 #20130a,0 10px 20px rgba(62,38,16,.25)}
-.store-ag{background:var(--paper);color:var(--wood2);box-shadow:inset 0 0 0 1.5px var(--line),0 4px 0 #d9c49a}
-.store-ios{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.store{background:var(--paper);color:var(--wood2);box-shadow:inset 0 0 0 1.5px var(--line),0 4px 0 #d9c49a}
+html:not(.is-android):not(.is-huawei) .store-ios,.is-android:not(.is-huawei) .store-play,.is-huawei .store-ag{background:var(--wood2);color:var(--cream);box-shadow:0 4px 0 #20130a,0 10px 20px rgba(62,38,16,.25)}
 
 /* nav + hero */
 .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
@@ -139,9 +139,9 @@ section .lead{color:var(--muted);margin:0 0 22px;max-width:620px}
       <h1>Equilibria<em>a calm balance puzzle</em></h1>
       <p class="tag">Hang weights on scales and balance them all. 264 handcrafted logic puzzles, six packs of new twists, and a fresh puzzle every day. No timers.</p>
       <div class="stores">
+  <a class="store store-ios" href="https://apps.apple.com/app/equilibria-balance-puzzle/id6833060962"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
   <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.LevelwiseGames.Equilibria"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l10-10.2L3.6 1.8zm11.4 8.8 2.9-2.9L5.4.6c-.4-.2-.8-.3-1.1-.2L15 10.6zm0 2.8L4.3 23.6c.3.1.7 0 1.1-.2l12.5-7.1-2.9-2.9zm6.4-3.1-2.4-1.4-3.2 3.1 3.2 3.1 2.4-1.4c1-.6 1-2.8 0-3.4z"/></svg><span><small>Get it on</small>Google Play</span></a>
   <a class="store store-ag" href="https://appgallery.huawei.com/app/C119300881"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Explore it on</small>AppGallery</span></a>
-  <span class="store store-ios" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span>
 </div>
       <p class="free">Free to play · Works offline</p>
     </div>
@@ -211,9 +211,9 @@ section .lead{color:var(--muted);margin:0 0 22px;max-width:620px}
 </div>
 
 <section class="cta2"><h2>Ready to find the balance?</h2><div class="stores">
+  <a class="store store-ios" href="https://apps.apple.com/app/equilibria-balance-puzzle/id6833060962"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
   <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.LevelwiseGames.Equilibria"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l10-10.2L3.6 1.8zm11.4 8.8 2.9-2.9L5.4.6c-.4-.2-.8-.3-1.1-.2L15 10.6zm0 2.8L4.3 23.6c.3.1.7 0 1.1-.2l12.5-7.1-2.9-2.9zm6.4-3.1-2.4-1.4-3.2 3.1 3.2 3.1 2.4-1.4c1-.6 1-2.8 0-3.4z"/></svg><span><small>Get it on</small>Google Play</span></a>
   <a class="store store-ag" href="https://appgallery.huawei.com/app/C119300881"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Explore it on</small>AppGallery</span></a>
-  <span class="store store-ios" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span>
 </div></section>
 <footer class="foot">
   <div class="foot-in">
@@ -229,6 +229,7 @@ section .lead{color:var(--muted);margin:0 0 22px;max-width:620px}
       ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
   }
   if (/android/i.test(ua)) {
+    document.documentElement.classList.add("is-android");
     document.querySelectorAll(".store-play").forEach(function (a) { a.href = intent("market", "com.android.vending", play); });
     document.querySelectorAll(".store-ag").forEach(function (a) { a.href = intent("appmarket", "com.huawei.appmarket", ag); });
   }
